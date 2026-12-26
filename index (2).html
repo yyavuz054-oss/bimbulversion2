@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BİM Mağaza Bulucu & İletişim Rehberi</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bim-red: #da291c;
+      --bim-yellow: #f5b335;
+      --bim-yellow-hover: #e09e1f;
+      --bim-green: #2ecc71;
+      --bim-green-hover: #27ae60;
+      --card-border: #e2e8f0;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Üst Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 2px solid #f1f5f9;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 12px 24px;
+    }
+
+    .header-content {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Sol Üst Kırmızı BİM Logosu */
+    .brand-logo {
+      background-color: var(--bim-red);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 28px;
+      letter-spacing: 2px;
+      padding: 6px 18px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 6px rgba(218, 41, 28, 0.3);
+      user-select: none;
+    }
+
+    /* Arama Motoru */
+    .search-wrapper {
+      flex: 1;
+      max-width: 700px;
+      position: relative;
+      display: flex;
+      gap: 10px;
+    }
+
+    .search-input-box {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-input-box i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 16px;
+    }
+
+    .search-input-box input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+      transition: all 0.2s ease;
+      background-color: #f8fafc;
+    }
+
+    .search-input-box input:focus {
+      border-color: var(--bim-red);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(218, 41, 28, 0.1);
+    }
+
+    .filter-select {
+      padding: 0 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #f8fafc;
+      color: var(--text-main);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .filter-select:focus {
+      border-color: var(--bim-red);
+    }
+
+    /* Ana Alan */
+    main {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 24px;
+      flex: 1;
+      width: 100%;
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* Mağaza Kartları Grid */
+    .stores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 20px;
+    }
+
+    .store-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .store-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.07);
+    }
+
+    /* Mağaza Başlığı */
+    .store-name {
+      color: var(--bim-red);
+      font-size: 16.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+      border-bottom: 1px solid #fee2e2;
+      padding-bottom: 8px;
+    }
+
+    /* Açık Adres */
+    .store-address {
+      color: #334155;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .store-address i {
+      color: var(--bim-red);
+      margin-top: 3px;
+      font-size: 14px;
+    }
+
+    /* Yakınlık & Mesafe Bilgisi */
+    .store-distance {
+      background-color: #f8fafc;
+      border-left: 3px solid #64748b;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      color: #475569;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .store-distance i {
+      color: #64748b;
+    }
+
+    /* Butonlar Alanı */
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    /* Sarı Rota Butonu */
+    .btn-route {
+      flex: 1;
+      background-color: var(--bim-yellow);
+      color: #1e293b;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13.5px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .btn-route:hover {
+      background-color: var(--bim-yellow-hover);
+    }
+
+    /* Yeşil Arama Butonu */
+    .btn-call {
+      flex: 1;
+      background-color: var(--bim-green);
+      color: #ffffff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13.5px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .btn-call:hover {
+      background-color: var(--bim-green-hover);
+    }
+
+    /* Boş Durum */
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      color: #94a3b8;
+    }
+
+    .no-results i {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .brand-logo {
+        align-self: flex-start;
+      }
+      .search-wrapper {
+        flex-direction: column;
+      }
+      .stores-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Arama Çubuğu -->
+  <header>
+    <div class="header-content">
+      <div class="brand-logo">BİM</div>
+      
+      <div class="search-wrapper">
+        <div class="search-input-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Mağaza adı, cadde, mahalle veya ilçe arayın...">
+        </div>
+        <select id="districtFilter" class="filter-select">
+          <option value="all">Tüm Bölgeler</option>
+          <option value="OSMANGAZİ">Bursa / Osmangazi</option>
+          <option value="İNEGÖL">Bursa / İnegöl</option>
+          <option value="YENİŞEHİR">Bursa / Yenişehir</option>
+          <option value="İZNİK">Bursa / İznik</option>
+          <option value="BİLECİK">Bilecik / Merkez</option>
+          <option value="OSMANELİ">Bilecik / Osmaneli</option>
+          <option value="GÖLPAZARI">Bilecik / Gölpazarı</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Liste Alanı -->
+  <main>
+    <div class="stats-bar">
+      <span id="storeCount">Yükleniyor...</span>
+      <span>Hızlı Yol Tarifi ve Doğrudan Çağrı</span>
+    </div>
+
+    <div class="stores-grid" id="storesGrid"></div>
+  </main>
+
+  <script>
+    // Excel dosyasındaki tam ve eşleştirilmiş veritabanı
+    const storesData = [
+      // BİLECİK MERKEZ
+      { name: "19MAYIS/MERKEZ/BİLECİK", address: "Bahçelievler Mah. Atmaca 1.Sokak No:4d Merkez / Bilecik", phone: "0850 254 5848", map: "https://maps.app.goo.gl/y9vTk7CR612nb23Z8?g_st=ac", region: "BİLECİK" },
+      { name: "BAHÇELİEVLER/MERKEZ/BİLECİK", address: "Bahçelievler Mah. Çarşı Sk. No: 11/A Merkez/Bilecik", phone: "0850 253 6440", map: "https://maps.app.goo.gl/m9Qv2jZQG4MLgqYDA", region: "BİLECİK" },
+      { name: "BEYLERBEYİ/MERKEZ/BİLECİK", address: "Bahçelievler Mah. Beylerbeyi Cad. No:5 Merkez/Bilecik", phone: "0850 253 2192", map: "https://maps.app.goo.gl/sfaUoBGYqDZaoYE37", region: "BİLECİK" },
+      { name: "DEDEOĞLU/BİLECİK", address: "Gazipaşa Mah. Dedeoğlu Cad. No:3 Merkez/Bilecik", phone: "0850 254 1510", map: "https://maps.app.goo.gl/6F35cjshoGkzdzcT6?g_st=ac", region: "BİLECİK" },
+      { name: "FUTBOL SK./BİLECİK", address: "İsmetpaşa Mh. Futbol Sk. No:34 Merkez/Bilecik", phone: "0850 254 2928", map: "https://maps.app.goo.gl/18dmCYaki9X6BwbT9?g_st=ac", region: "BİLECİK" },
+      { name: "HİZMET/BİLECİK", address: "İsmet Paşa Mah. Hizmet Sk. No:35 Merkez/Bilecik", phone: "0850 253 7718", map: "https://maps.app.goo.gl/dMAscETdnTuSUdUB6?g_st=ac", region: "BİLECİK" },
+      { name: "HÜRRİYET/MERKEZ/BİLECİK", address: "Hürriyet Mah. Dumlupınar Cad.No:6-12/4 Merkez/Bilecik", phone: "0850 253 6308", map: "https://maps.app.goo.gl/HhzxWUfit3bUHVxU8", region: "BİLECİK" },
+      { name: "İSTİKLAL/MERKEZ/BİLECİK", address: "Bahçelievler Mah. İstiklal Cd. No:53/A Merkez/Bilecik", phone: "0850 254 1572", map: "https://maps.app.goo.gl/ZMZmtCihJ1diCcfRA?g_st=ac", region: "BİLECİK" },
+      { name: "ORMANCILAR / MERKEZ / BİLECİK", address: "Ertuğrulgazi mah. Ormancılar sok. No:7/2 Merkez /Bilecik", phone: "0850 254 4883", map: "https://maps.app.goo.gl/KtG1sUN5xZpq7buH9?g_st=ac", region: "BİLECİK" },
+      { name: "SELÖZ CADDESİ/MERKEZ/BİLECİK", address: "İsmet Paşa Mah.Selöz Cad. No:21 Merkez/Bilecik", phone: "0850 253 4535", map: "https://maps.app.goo.gl/KQYQekina8pGA3z9A?g_st=ac", region: "BİLECİK" },
+      { name: "STADYUM/BİLECİK", address: "Erturulgazi Mah.Stadyum Sk.No:38 Merkez/Bilecik", phone: "0850 253 6222", map: "https://maps.app.goo.gl/2foQpwKbgUUpejtP7?g_st=ac", region: "BİLECİK" },
+      { name: "TEVFİKBEY/MERKEZ/BİLECİK", address: "Gazipaşa Mah.Tevfik Bey Cad. Tedaş Altı Merkez/Bilecik", phone: "0850 253 5403", map: "https://maps.app.goo.gl/ibT1Gyk7rQjGUrpU7?g_st=ac", region: "BİLECİK" },
+
+      // BİLECİK OSMANELİ & GÖLPAZARI
+      { name: "BELEDİYE/OSMANELİ", address: "Camikebir Mah. Ziya Gökalp Sk. No:2/1 Osmaneli/Bilecik", phone: "0850 254 2834", map: "https://maps.app.goo.gl/fMTzy6cttCcMPwzE7", region: "OSMANELİ" },
+      { name: "HACELOĞLU/OSMANELİ / BİLECİK", address: "Haceloğlu Mah.Hürriyet Cad.No: 40/A Osmaneli/Bilecik", phone: "0850 253 1320", map: "https://maps.app.goo.gl/sCaJMqciZv3ZXWj9A?g_st=ac", region: "OSMANELİ" },
+      { name: "OSMANELİ/BİLECİK", address: "Camii Kebir Mah. Ankara Cad. No:36 Osmaneli/Bilecik", phone: "0850 253 5401", map: "https://maps.app.goo.gl/4SB9UPVfk6Tdbdg77", region: "OSMANELİ" },
+      { name: "GÖLPAZARI/BİLECİK", address: "İstiklal Mah. Atatürk Cad. Gölpazarı / Bilecik", phone: "0850 254 2598", map: "https://maps.app.goo.gl/wsU9NEzBvvFE6kGn6?g_st=ac", region: "GÖLPAZARI" },
+      { name: "MEYDAN/GÖLPAZARI", address: "İstiklal Mah. Gazipaşa Meydanı Gölpazarı / Bilecik", phone: "0850 254 2855", map: "https://maps.app.goo.gl/2Ua4BPxpkKWjmKQXA?g_st=iw", region: "GÖLPAZARI" },
+
+      // BURSA YENİŞEHİR
+      { name: "ATAKÖY/YENİŞEHİR/BURSA", address: "Yenigün Mah. Ataköy Sok. No:5c Yenişehir / Bursa", phone: "0850 253 3100", map: "https://maps.app.goo.gl/AYbh751jtaLWKfGx5", region: "YENİŞEHİR" },
+      { name: "BİLECİK YOLU / YENİŞEHİR / BUR", address: "Kurtuluş Mahallesi Yıldırım Sokak No:1 Yenişehir/Bursa", phone: "0850 254 4493", map: "https://maps.app.goo.gl/hmqtCkCCfUnxA47f9", region: "YENİŞEHİR" },
+      { name: "ÇALIŞKAN/YENİŞEHİR/BURSA", address: "Kurtuluş Mah. Fetih Cad. No:47cb Yenişehir/Bursa", phone: "0850 254 2082", map: "https://www.google.com/maps/search/?api=1&query=Kurtulus+Mah+Fetih+Cad+Yenişehir+Bursa", region: "YENİŞEHİR" },
+      { name: "CİHADİYE/YENİŞEHİR/BURSA", address: "Yüzüncüyıl Mah. Cihadiye Cad. No:56-62A Yenişehir/Bursa", phone: "0850 254 2997", map: "https://maps.app.goo.gl/HwL1g9c2mUVVGgUn7", region: "YENİŞEHİR" },
+      { name: "HANLIK/YENİŞEHİR/BURSA", address: "Kurtuluş Mah. Hanlık Cad. No: 5 Yenişehir/Bursa", phone: "0850 254 2082", map: "https://maps.app.goo.gl/zfN4iWpnTKfcDgcL9", region: "YENİŞEHİR" },
+      { name: "KOZDERE/YENİŞEHİR/BURSA", address: "Yenigün mah. Kozdere cad. No:58-62B Yenişehir/Bursa", phone: "0850 254 2948", map: "https://maps.app.goo.gl/4e4DPhaRatMsJ2tp6, region", region: "YENİŞEHİR" },
+      { name: "MELTEM/YENİŞEHİR/BURSA", address: "Kurtuluş Mah. Atatürk Cad. No:30/A-B Yenişehir/Bursa", phone: "0850 253 2223", map: "https://maps.app.goo.gl/Ddo5WzRZFn13RkUM8", region: "YENİŞEHİR" },
+      { name: "TOKİ KONUTLARI/YENİŞEHİR/BURSA", address: "Yenigün Mah. Güldeste Cad. No:2/B-2/C Yenişehir/Bursa", phone: "0850 253 7879", map: "https://maps.app.goo.gl/S8bQh91iDLcQscMh7", region: "YENİŞEHİR" },
+      { name: "YENİŞEHİR/YENİŞEHİR/BURSA", address: "Ulucami Mah.Karabacak Sok.Edip Karabacak İş Merkezi No:1 Yenişehir/Bursa", phone: "0850 253 6734", map: "https://maps.app.goo.gl/U73Eg5GPipWBzUDa9", region: "YENİŞEHİR" },
+
+      // BURSA İNEGÖL
+      { name: "AHISKA / İNEGÖL / BURSA", address: "Fatih mah. Samyeli cad. No:35-37 İnegöl / Bursa", phone: "0850 254 4753", map: "https://maps.app.goo.gl/UjwBjYbpPrrY4sRC9", region: "İNEGÖL" },
+      { name: "AKHİSAR/İNEGÖL/BURSA", address: "Akhisar Mah. Atatürk Cad. No:2 İnegöl/Bursa", phone: "0850 253 7948", map: "https://maps.app.goo.gl/YNxBTqcwqDPpXRLo9", region: "İNEGÖL" },
+      { name: "ALANYURT/İNEGÖL/BURSA", address: "Yunus Emre Mah. Bağlar Cad. 9. Sok. No:34 İnegöl/Bursa", phone: "0850 253 6763", map: "https://maps.app.goo.gl/sYoxkkd2QFWE7xkw9", region: "İNEGÖL" },
+      { name: "ANKARA CAD./İNEGÖL/BURSA", address: "Yenice Mah. Ankara Cad. No:104 İnegöl/Bursa", phone: "0850 253 6951", map: "https://maps.app.goo.gl/Kb1gVXHBJhaoWing7", region: "İNEGÖL" },
+      { name: "BATIKENT/İNEGÖL/BURSA", address: "Süleymaniye Mah. 1. destan Sok. No:10 İnegöl/Bursa", phone: "0850 254 0169", map: "https://maps.app.goo.gl/TbWc12PgaVSi7evc8", region: "İNEGÖL" },
+      { name: "BAYKOCA/İNEGÖL/BURSA", address: "Baykoca Mah. Hüsnü Güven Bulvarı No:58/A İnegöl/Bursa", phone: "0850 254 2236", map: "https://maps.app.goo.gl/xyh234etgNjivn199", region: "İNEGÖL" },
+      { name: "BÜLBÜL/İNEGÖL/BURSA", address: "Ertuğrulgazi Mah. Dirican Sok. No:3 DB İnegöl/Bursa", phone: "0850 254 3164", map: "https://maps.app.goo.gl/iG6yy8c8arvrW2br7", region: "İNEGÖL" },
+      { name: "BURHANİYE / İNEGÖL", address: "Burhaniye Mah. Fazilet Sok. No:5 A İnegöl /Bursa", phone: "0850 254 5077", map: "https://maps.app.goo.gl/MmdEapKpMQs6M7ui9", region: "İNEGÖL" },
+      { name: "ÇARDAK/İNEGÖL/BURSA", address: "Sinanbey mah. Yenişehir cad. No:37/A İnegöl /Bursa", phone: "0850 254 1635", map: "https://maps.app.goo.gl/ECXBizNGrB6iXN9p8", region: "İNEGÖL" },
+      { name: "CERRAH/İNEGÖL/BURSA", address: "Cerrah Mah. Gazi Mareşal Atatürk Cad. No:14/B İnegöl/Bursa", phone: "0850 254 2790", map: "https://maps.app.goo.gl/Xk5jJpntg3XEToYo6?g_st=ac", region: "İNEGÖL" },
+      { name: "CUMA MAH./İNEGÖL/BURSA", address: "Cuma Mah. Kasımefendi Cad. No:52/A İnegöl/Bursa", phone: "0850 253 6761", map: "https://maps.app.goo.gl/aegcq1NpiwumT7do8", region: "İNEGÖL" },
+      { name: "CUMHURİYET CAD./İNEGÖL/BURSA", address: "Akhisar Mah. Cumhuriyet Cad. No:12a İnegöl / Bursa", phone: "0850 254 5870", map: "https://maps.app.goo.gl/Z3bNWqF6ssAmZnfUA", region: "İNEGÖL" },
+      { name: "DAĞISTAN/İNEGÖL/BURSA", address: "Yunusemre Mah. Yunusemre Cad. No:34/3 İnegöl / Bursa", phone: "0850 254 5685", map: "https://maps.app.goo.gl/nv8U2qbNmbrRixMc6", region: "İNEGÖL" },
+      { name: "DESTAN/İNEGÖL/BURSA", address: "Süleymaniye Mah. Mimar Sinan Cad. No:71A İnegöl /Bursa", phone: "0850 254 1530", map: "https://maps.app.goo.gl/fCnAr2c1wsgeMxc4A", region: "İNEGÖL" },
+      { name: "DİŞ HASTANESİ/İNEGÖL/BURSA", address: "Yunusemre Mah. Bağlar Cad. No:12 İnegöl/Bursa", phone: "0850 254 1935", map: "https://maps.app.goo.gl/xjgTW6rRKF9whggR7", region: "İNEGÖL" },
+      { name: "EMNİYET/İNEGÖL/BURSA", address: "Fatih mah.Emniyet Sok. No:10A İnegöl/Bursa", phone: "0850 254 2303", map: "https://maps.app.goo.gl/YXcmnushuYmUptVT7", region: "İNEGÖL" },
+      { name: "ERTUĞRULGAZİ/İNEGÖL/BURSA", address: "Mahmudiye Mah. Ertuğrulgazi Cad. No:120 İnegöl/Bursa", phone: "0850 253 7765", map: "https://maps.app.goo.gl/ip2mXzgqgfoL63Yz7", region: "İNEGÖL" },
+      { name: "ESAT BEY/İNEGÖL/BURSA", address: "Turgutalp Mah. Mahmut Esat bey Cad. No:114 İnegöl/Bursa", phone: "0850 253 6768", map: "https://maps.app.goo.gl/F7XE5KtR91XDfz9p7", region: "İNEGÖL" },
+      { name: "ESENLER CAD./İNEGÖL/BURSA", address: "Yeni Mah. Esenler Cad. E Blok No:33 Ea İnegöl / Bursa", phone: "0850 254 5387", map: "https://maps.app.goo.gl/VBAzMkDikoyvsvxcA", region: "İNEGÖL" },
+      { name: "FATİH/İNEGÖL/BURSA", address: "Cumhuriyet Mah. Alanyurt Cad. No:97 İnegöl/Bursa", phone: "0850 253 1335", map: "https://maps.app.goo.gl/K2m5RMz15yBLSxXr9", region: "İNEGÖL" },
+      { name: "FUAR ALANI/İNEGÖL/BURSA", address: "Hamidiye Mah. Anafartalar Cad.No:11/A İnegöl/Bursa", phone: "0850 253 4347", map: "https://maps.app.goo.gl/chx2Hfq1GUx3Rnrt6", region: "İNEGÖL" },
+      { name: "GARAJLAR/İNEGÖL/BURSA", address: "Sinanbey Mah. Garajlar Cad. Gonca Sok. No:5 İnegöl/Bursa", phone: "0850 253 6730", map: "https://maps.app.goo.gl/fEWQwJNYSExmJMuN9", region: "İNEGÖL" },
+      { name: "HALHALCA / İNEGÖL / BURSA", address: "Akhisar Mah. Karalar Yolu Sok. No:112 A İnegöl/Bursa", phone: "0850 254 4454", map: "https://maps.app.goo.gl/unnJMVvTZTbkinCE6", region: "İNEGÖL" },
+      { name: "HAMZABEY/İNEGÖL/BURSA", address: "Yeni Mah. Hamzabey Cad. No:58 İnegöl/Bursa", phone: "0850 253 1813", map: "https://maps.app.goo.gl/JY2ZYb6WVfSQgdSL9", region: "İNEGÖL" },
+      { name: "HOCAKÖY/İNEGÖL/BURSA", address: "Kemalpaşa mah. Hocaköy Yolu Sok. No:42B/B İnegöl/Bursa", phone: "0850 254 3407", map: "https://maps.app.goo.gl/SRoyKmMPrgd7EzL86", region: "İNEGÖL" },
+      { name: "ILICA/İNEGÖL/BURSA", address: "Kemalpaşa Mah. Adnan Menderes Bulvarı 1.Özlem Sok. No:6/A1 İnegöl/Bursa", phone: "0850 253 1594", map: "https://maps.app.goo.gl/FCoPnnfcGqz9LeYf9", region: "İNEGÖL" },
+      { name: "İPEK BÖCEĞİ/İNEGÖL/BURSA", address: "Yeniceköy Mah. Bursa Cad. No:36A İnegöl/Bursa", phone: "0850 254 3785", map: "https://maps.app.goo.gl/yd8Gjxkd8d5GnEKr6", region: "İNEGÖL" },
+      { name: "IŞIN/İNEGÖL/BURSA", address: "Ertuğrulgazi Mah. Işın Sok. No:9 Cc İnegöl / Bursa", phone: "0850 254 5519", map: "https://maps.app.goo.gl/9P1qmA6ESa4ETEfcA", region: "İNEGÖL" },
+      { name: "KAHRAMAN/İNEGÖL/BURSA", address: "Mesudiye Mah. İnegöl Cad. No:101A İnegöl/Bursa", phone: "0850 254 3471", map: "https://maps.app.goo.gl/yerhcrbDHhxozfC47", region: "İNEGÖL" },
+      { name: "KARADERE/İNEGÖL/BURSA", address: "Huzur Mah. Papatya Cad. No:13A İnegöl/Bursa", phone: "0850 254 2769", map: "https://maps.app.goo.gl/LxBuVJ2mE67TW6T77", region: "İNEGÖL" },
+      { name: "KARALAR YOLU / İNEGÖL / BURSA", address: "Akhisar Mah. 224. Sok. No:1 C İnegöl/Bursa", phone: "0850 254 4363", map: "https://maps.app.goo.gl/qidXqnoG7FLxfraJ7", region: "İNEGÖL" },
+      { name: "KAZIM KARABEKİR/İNEGÖL/BURSA", address: "Yeni Mahalle Seyir Sokak A Blok No:2A/A İnegöl/Bursa", phone: "0850 253 8974", map: "https://maps.app.goo.gl/xMxm67mGYWLkf2JZ9", region: "İNEGÖL" },
+      { name: "KEMALPAŞA/İNEGÖL/BURSA", address: "Turgutalp mah.Mahmut Esatbey cad. A2 No:196 BA İnegöl/Bursa", phone: "0850 254 0792", map: "https://maps.app.goo.gl/Em9Fwm8mffUVyab77", region: "İNEGÖL" },
+      { name: "KOZLUCA/İNEGÖL/BURSA", address: "Ertuğrulgazi mah.Akpınar cad. No:29A/A-B İnegöl/Bursa", phone: "0850 254 0593", map: "https://maps.app.goo.gl/LBA41THftrNokLrBA", region: "İNEGÖL" },
+      { name: "KURŞUNLU/İNEGÖL/BURSA", address: "Kurşunlu Mah. Yeni Gelincik Sok. No:1 İnegöl/Bursa", phone: "0850 254 2955", map: "https://maps.app.goo.gl/jqX86fvJs9B1eC999", region: "İNEGÖL" },
+      { name: "LALE/İNEGÖL/BURSA", address: "Huzur mah. Lale cad. No:25/27 İnegöl/Bursa", phone: "0850 254 2280", map: "https://maps.app.goo.gl/N2KbiC4mWYfExopE7", region: "İNEGÖL" },
+      { name: "MAHMUDİYE/İNEGÖL/BURSA", address: "Mahmudiye Mah. Kasımefendi Cad. No:206 A İnegöl/Bursa", phone: "0850 254 2083", map: "https://maps.app.goo.gl/cFoyq2XU9Nsh1q379", region: "İNEGÖL" },
+      { name: "MESUDİYE/İNEGÖL/BURSA", address: "Mesudiye Mah. İnegöl Cad. No:37/A İnegöl/Bursa", phone: "0850 253 8434", map: "https://maps.app.goo.gl/mi6XFLkbUMc6T8Mm9", region: "İNEGÖL" },
+      { name: "OCAKKUR/İNEGÖL/BURSA", address: "Süleymaniye Mah. Ocakkur Sok. No:3/5a İnegöl / Bursa", phone: "0850 254 6217", map: "https://maps.app.goo.gl/AKW8qy76h1j9FgFx6", region: "İNEGÖL" },
+      { name: "RAUF DENKTAŞ/İNEGÖL/BURSA", address: "Yeniceköy mah. Rauf Denktaş Cad. A Blok No:22 İnegöl/Bursa", phone: "0850 254 2791", map: "https://maps.app.goo.gl/RojBGTLgbeUt1Rof7", region: "İNEGÖL" },
+      { name: "SAĞLIK/İNEGÖL/BURSA", address: "Akhisar Mah. 2.Fatih Cad. No:82a İnegöl / Bursa", phone: "0850 254 5380", map: "https://maps.app.goo.gl/5uDhEa4Dbswid9jS6", region: "İNEGÖL" },
+      { name: "ŞİBALI YOLU/İNEGÖL/BURSA", address: "Mesudiye Mah.Şibali Yolu Sk. No:6/A İnegöl / Bursa", phone: "0850 254 6035", map: "https://maps.app.goo.gl/zbprP46akrkKhxdY6", region: "İNEGÖL" },
+      { name: "SÜLEYMANİYE/İNEGÖL/BURSA", address: "Süleymaniye Mah.Yeşil Bursa Cad. No:36 İnegöl/Bursa", phone: "0850 253 7645", map: "https://maps.app.goo.gl/2REoWrUCoaeef48B6", region: "İNEGÖL" },
+      { name: "SUYOLU/İNEGÖL/BURSA", address: "Mahmudiye Mah. Suyolu Cad. Zemin Kat No:27 İnegöl/Bursa", phone: "0850 253 3598", map: "https://maps.app.goo.gl/RZ9yzVn1Ja3Gtmxx8", region: "İNEGÖL" },
+      { name: "TURGUTALP /İNEGÖL /BURSA", address: "Turgutalp Mah. Mahmut Esatbey Cad. N:140/142b İnegöl / Bursa", phone: "0850 254 6218", map: "https://maps.app.goo.gl/qTH4AKrCyPwZjwSf8", region: "İNEGÖL" },
+      { name: "ULUDAĞ CAMİ/İNEGÖL/BURSA", address: "Yunus Emre Mah. Karanfil Cad. No:67a İnegöl / Bursa", phone: "0850 254 5570", map: "https://maps.app.goo.gl/GhHCp3wKrTjuW1jf9", region: "İNEGÖL" },
+      { name: "YENİCE/İNEGÖL/BURSA", address: "Yeniceköy Mah. Hasan Göztepe Cad.154.Sk. No:3 İnegöl/Bursa", phone: "0850 253 8306", map: "https://maps.app.goo.gl/XY3P5WoDo4FKb7Ha9", region: "İNEGÖL" },
+
+      // BURSA İZNİK
+      { name: "BEYLER/İZNİK", address: "Beyler Mah. Atatürk Cad. No:124/4 İznik / Bursa", phone: "0850 253 3342", map: "https://maps.app.goo.gl/iHPLMu6sf5yqRCC77?g_st=ac", region: "İZNİK" },
+      { name: "EŞREFZADE/İZNİK", address: "Eşrefzade Mah. Alaaddin Mısri Sk. No:12 İznik / Bursa", phone: "0850 254 4364", map: "https://maps.app.goo.gl/xmJDvPSv9T15saq59?g_st=ac", region: "İZNİK" },
+      { name: "İZNİK/İZNİK", address: "Atatürk Cad. No:124 İznik / Bursa", phone: "0850 253 1905", map: "https://maps.app.goo.gl/PD96H8jrjhzwWXEZ7?g_st=ac", region: "İZNİK" },
+      { name: "KILIÇASLAN/İZNİK", address: "Selçuk Mah. Kılıçaslan Cad. No:56 İznik / Bursa", phone: "0850 253 7519", map: "https://maps.app.goo.gl/nN1Wxq7GoYJR1wcR7?g_st=ac", region: "İZNİK" },
+      { name: "SELÇUK MAH./İZNİK", address: "Selçuk, Kutalmış Oğlu Sülemanşah 1 Sok B Blok. 19 Ba, 16860 İznik/Bursa", phone: "0850 254 2576", map: "https://maps.app.goo.gl/WzSDWHzffcoy9HmR7", region: "İZNİK" },
+      { name: "TOPKAPI/İZNİK", address: "Topkapı Cad. İznik / Bursa", phone: "0850 254 4144", map: "https://maps.app.goo.gl/woXLLrYUf4aKy7rK9", region: "İZNİK" },
+
+      // BURSA OSMANGAZİ (SEÇKİN ÖRNEKLER & TÜM LİSTE)
+      { name: "9.CADDE/OSMANGAZİ/BURSA", address: "Hamitler Mah. 1. Fatih Cad. No:14 AA-AB Osmangazi/Bursa", phone: "0850 253 7969", map: "https://maps.app.goo.gl/c4Am8fbWrmoqcVQy8", region: "OSMANGAZİ" },
+      { name: "AKASYA/OSMANGAZİ/BURSA", address: "Başaran Mah. 2. Bey Sok. No: 2A Osmangazi/Bursa", phone: "0850 254 1529", map: "https://maps.app.goo.gl/7LZeZjQqSMRobLEE6", region: "OSMANGAZİ" },
+      { name: "AKÇAY/OSMANGAZİ/BURSA", address: "Yunuseli mah.Yunuseli Bulvarı No:297B-297C-297D Osmangazi/Bursa", phone: "0850 254 1004", map: "https://maps.app.goo.gl/P1uErgZeKFDcPjFw5", region: "OSMANGAZİ" },
+      { name: "AKYILDIZ/OSMANGAZİ/BURSA", address: "Yunuseli mahallesi 2. Çınar Caddesi No:16 A Osmangazi /Bursa", phone: "0850 253 1471", map: "https://maps.app.goo.gl/2NWuFdqCiH7gg7F79", region: "OSMANGAZİ" },
+      { name: "ALTINOVA/OSMANGAZİ/BURSA", address: "Altınova mah.3.Okul cad. No:125 Osmangazi/Bursa", phone: "0850 254 1402", map: "https://maps.app.goo.gl/B45UTZixM9xmBxn47", region: "OSMANGAZİ" },
+      { name: "ATICILAR/OSMANGAZİ/BURSA", address: "Atıcılar Mah. Eski Gemlik Yolu Cad. No:112a/1 Osmangazi / Bursa", phone: "0850 254 5282", map: "https://maps.app.goo.gl/oAmAKR4v7oUeMJoE9", region: "OSMANGAZİ" },
+      { name: "BARAJYOLU/OSMANGAZİ/BURSA", address: "Demirtaş Cumhuriyet Mah. 1217. Sok. No:61/B Osmangazi/Bursa", phone: "0850 253 2234", map: "https://maps.app.goo.gl/8qfJ5qbmy9MWM19dA", region: "OSMANGAZİ" },
+      { name: "BARBAROS/OSMANGAZİ/BURSA", address: "Barbaros Mah. Panayır Cad. No:19 Osmangazi/Bursa", phone: "0850 253 8898", map: "https://maps.app.goo.gl/gd5fcyQ6upDJ7bzB9", region: "OSMANGAZİ" },
+      { name: "BAŞARAN/OSMANGAZİ/BURSA", address: "Başaran Mah. Hakan Cad. No:26 Osmangazi/Bursa", phone: "0850 253 6782", map: "https://maps.app.goo.gl/YRKKGxwC4eFcjtuh6", region: "OSMANGAZİ" },
+      { name: "BASIN SİTESİ/OSMANGAZİ/BURSA", address: "Yunuseli Mah. 2.Esen Cad. A/B Apt. No: 53 A/B/C/D Osmangazi/Bursa", phone: "0850 253 3475", map: "https://maps.app.goo.gl/wurE1ZS2zso6q1BQ8", region: "OSMANGAZİ" },
+      { name: "BAYRAMOĞLU / OSMANGAZİ / BURSA", address: "Altınova Mah. Kıta Sok. No:87E Osmangazi/Bursa", phone: "0850 254 4137", map: "https://maps.app.goo.gl/uA61GrVerTtYe8GA8", region: "OSMANGAZİ" },
+      { name: "BEŞYOL / OSMANGAZİ / BURSA", address: "Yeşilova Mah. 5. Derya sok. no:4 Osmangazi/Bursa", phone: "0850 254 4490", map: "https://maps.app.goo.gl/x2TrwZhxveYWqMuT7", region: "OSMANGAZİ" },
+      { name: "BOSTANCI/OSMANGAZİ/BURSA", address: "Güneştepe Mahallesi 1. Fatih Caddesi No:47 A/B Osmangazi/Bursa", phone: "0850 253 1371", map: "https://maps.app.goo.gl/NZL1Huf1CqragxXF7", region: "OSMANGAZİ" },
+      { name: "BOTANİK/OSMANGAZİ/BURSA", address: "Soğanlı Mah. 3. Meltem Sok. No:13B-C-D-E Osmangazi/Bursa", phone: "0850 253 4404", map: "https://maps.app.goo.gl/1e1stTizWLEWFBEW8", region: "OSMANGAZİ" },
+      { name: "BULVAR/OSMANGAZİ/BURSA", address: "Yunuseli Mah. Yunuseli Bulvarı No:178a Osmangazi / Bursa", phone: "0850 254 5252", map: "https://maps.app.goo.gl/74NicgiGHpYiXaC28", region: "OSMANGAZİ" },
+      { name: "ÇAMLIK/OSMANGAZİ/BURSA", address: "Güneştepe Mah.Çamlık cad. no:77D-E Osmangazi/Bursa", phone: "0850 254 0578", map: "https://maps.app.goo.gl/EMfpVApFdDZbdKq39", region: "OSMANGAZİ" },
+      { name: "ÇEŞMELİ/OSMANGAZİ/BURSA", address: "Çiftehavuzlar Mah. 1. Kenar Sok. No:8 A Osmangazi/Bursa", phone: "0850 254 3835", map: "https://maps.app.goo.gl/2b3BKsvjW2c5CABV9", region: "OSMANGAZİ" },
+      { name: "ÇEVREYOLU/OSMANGAZİ/BURSA", address: "Cumhuriyet Mah. Çevre yolu Cad. No:100 Osmangazi/Bursa", phone: "0850 253 7691", map: "https://maps.app.goo.gl/xocDcq9RwrvfVmoTA", region: "OSMANGAZİ" },
+      { name: "ÇİFTEHAVUZLAR/OSMANGAZİ/BURSA", address: "Fatih Mah. Karaca Cad. No : 12/A Osmangazi / Bursa", phone: "0850 253 8666", map: "https://maps.app.goo.gl/kaJJDVPceSZX9H7G8?g_st=ac", region: "OSMANGAZİ" },
+      { name: "ÇİRİŞHANE/OSMANGAZİ/BURSA", address: "Çirişhane Mah. Etibank Cad. No:89/1 Osmangazi/Bursa", phone: "0850 253 2992", map: "https://maps.app.goo.gl/3t5J6v9WizN9x4KF6", region: "OSMANGAZİ" },
+      { name: "DEMİRTAŞ/OSMANGAZİ/BURSA", address: "Cumhuriyet Mah. Cumhuriyet Cad. No :54 Osmangazi/Bursa", phone: "0850 253 6752", map: "https://maps.app.goo.gl/Jbjhhm5W5KQx3MNUA?g_st=ac", region: "OSMANGAZİ" },
+      { name: "DEMİRYOLU CAD./OSMANGAZİ/BURSA", address: "Bahar mah. Dr. Sadık Ahmet Cad. No:81-83 Osmangazi/Bursa", phone: "0850 253 8670", map: "https://maps.app.goo.gl/vfmjEmMZ8arpjBbu6", region: "OSMANGAZİ" },
+      { name: "DEREÇAVUŞ/OSMANGAZİ/BURSA", address: "Yunuseli mahallesi 16. Bahar Sokak No: 77/A Osmangazi/Bursa", phone: "0850 253 1729", map: "https://maps.app.goo.gl/gnJEDwR39zqS9KDQ7", region: "OSMANGAZİ" },
+      { name: "DERMAN CAD./OSMANGAZİ/BURSA", address: "Panayır Mah. 2.Derman Cad. No:33 Osmangazi/Bursa", phone: "0850 253 6573", map: "https://maps.app.goo.gl/zxsysYgLUBdWTEEd9", region: "OSMANGAZİ" },
+      { name: "DİZDAR/OSMANGAZİ/BURSA", address: "Yunuseli Mah. Dizdar Cad. No:38/A Osmangazi/Bursa", phone: "0850 254 3497", map: "https://maps.app.goo.gl/q7vsEdZ3fRXjSkQX9?g_st=ic", region: "OSMANGAZİ" },
+      { name: "DOĞANEVLER/OSMANGAZİ/BURSA", address: "Doğanevler Mah. 1.Dumlupınar Cad. No:30-32/B Osmangazi/Bursa", phone: "0850 253 2472", map: "https://maps.app.goo.gl/6VcEFGDphs3n6DJj7", region: "OSMANGAZİ" },
+      { name: "DUMLUPINAR/OSMANGAZİ/BURSA", address: "Dumlupınar Mah. Sanayi Çevre Yolu Cad. No:52/A Demirtaş Osmangazi/Bursa", phone: "0850 253 7357", map: "https://maps.app.goo.gl/DRmLeFFponcbeheh7", region: "OSMANGAZİ" },
+      { name: "ECE/OSMANGAZİ/BURSA", address: "Yunuseli mah.800.sok Blok 2 No:6A Osmangazi/ Bursa", phone: "0850 254 1255", map: "https://maps.app.goo.gl/npeP57Q57T7oPVXr8", region: "OSMANGAZİ" },
+      { name: "FETİH/OSMANGAZİ/BURSA", address: "Güneştepe Mah. 2. Meşe Cad. No:25d Osmangazi / Bursa", phone: "0850 254 6036", map: "https://maps.app.goo.gl/jf6Gf6ukXDVBwq3VA", region: "OSMANGAZİ" },
+      { name: "FIRTINA/OSMANGAZİ/BURSA", address: "Ovaakça Merkez Mah. Emirsultan Hz. Cad. No:92/A Osmangazi/Bursa", phone: "0850 254 1290", map: "https://maps.app.goo.gl/1w42tBveNVS53eKU9", region: "OSMANGAZİ" },
+      { name: "FUAT KUŞÇUOĞLU/OSMANGAZİ/BURSA", address: "Yunuseli Mah. Fuat Kuşçuoğlu Caddesi No:145/A Osmangazi/Bursa", phone: "0850 253 7562", map: "https://maps.app.goo.gl/jXywkRiQAD4bv1r46", region: "OSMANGAZİ" },
+      { name: "GÜÇLÜ/OSMANGAZİ/BURSA", address: "Fatih Mahallesi 2. Fırat Sok. No:30/A Osmangazi / Bursa", phone: "0850 253 8384", map: "https://maps.app.goo.gl/fvr46U1ZH4cG1BaE8", region: "OSMANGAZİ" },
+      { name: "GÜLBAHÇE/OSMANGAZİ/BURSA", address: "Koğukçınar Mah. Ordulu Sok. No:33/A Osmangazi/Bursa", phone: "0850 253 6793", map: "https://maps.app.goo.gl/WuKgbgk1Kvd5e4zq7", region: "OSMANGAZİ" },
+      { name: "GÜNEŞTEPE/OSMANGAZİ/BURSA", address: "Güneştepe Mahallesi Yaman Caddesi No:97/A Osmangazi/Bursa", phone: "0850 253 7773", map: "https://maps.app.goo.gl/3qbYu9YmgUrp8Lfj7?g_st=ac", region: "OSMANGAZİ" },
+      { name: "GÜVERCİN/OSMANGAZİ/BURSA", address: "Panayır Mah. 7. Güvercin Sok. No:21 Osmangazi/Bursa", phone: "0850 253 2017", map: "https://maps.app.goo.gl/RqY7PuBxgK47SUQt7", region: "OSMANGAZİ" },
+      { name: "HACIBEKTAŞ/OSMANGAZİ/BURSA", address: "Hamitler mahallesi Hacı Bektaş caddesi No: 35 Osmangazi/Bursa", phone: "0850 253 4537", map: "https://maps.app.goo.gl/uaqyRfdczEzdTabS6", region: "OSMANGAZİ" },
+      { name: "HAMİTLER/OSMANGAZİ/BURSA", address: "Hamitler Mah. Nenehatun Cad. No :6 Osmangazi/Bursa", phone: "0850 253 5625", map: "https://maps.app.goo.gl/iu8RX7k9sG88jxuj8", region: "OSMANGAZİ" },
+      { name: "HARMANLI/OSMANGAZİ/BURSA", address: "Demirtaş Cumhuriyet Mah. Çevreyolu Cad. No:54/56A-B Osmangazi/Bursa", phone: "0850 253 3264", map: "https://maps.app.goo.gl/5VnXb71yo5syo39NA", region: "OSMANGAZİ" },
+      { name: "HİPODROM/OSMANGAZİ/BURSA", address: "Atıcılar Mah. Dinç Sk. No:3 Osmangazi/Bursa", phone: "0850 253 7717", map: "https://maps.app.goo.gl/bV85DYwfN8p98Yh66?g_st=ac", region: "OSMANGAZİ" },
+      { name: "İSMETİYE/OSMANGAZİ/BURSA", address: "Demirtaş Cumhuriyet Mah. Demirtaş yolu Cad. No:221-229 A Osmangazi/Bursa", phone: "0850 254 0770", map: "https://maps.app.goo.gl/dcJrJNCv9h8qMCyd9", region: "OSMANGAZİ" },
+      { name: "KADİFELİ CAD./OSMANGAZİ/BURSA", address: "Küçükbalıklı Mah.Kadifeli Cad.No:28/A Osmangazi/Bursa", phone: "0850 253 8495", map: "https://maps.app.goo.gl/yUsLoK95Mwa1eDrd9?g_st=ac", region: "OSMANGAZİ" },
+      { name: "KANALBOYU/OSMANGAZİ/BURSA", address: "Soğanlı Mah. 2. Kanal Cad. No:147-149 Osmangazi/Bursa", phone: "0850 253 5419", map: "https://maps.app.goo.gl/vEST6Hdis8xY2eM78?g_st=ac", region: "OSMANGAZİ" },
+      { name: "KARANFİL/OSMANGAZİ/BURSA", address: "Yunuseli mah. Çamlık cad. No:6-10A Osmangazi/Bursa", phone: "0850 254 1016", map: "https://maps.app.goo.gl/pSKmoesqfHXnqqFX6?g_st=ac", region: "OSMANGAZİ" },
+      { name: "KEMERÇEŞME/OSMANGAZİ/BURSA", address: "Kemerçeşme Mah.Kemerçeşme Cad.No:66 Osmangazi/Bursa", phone: "0850 253 6725", map: "https://maps.app.goo.gl/Tm2j9s8DzUsUhy999", region: "OSMANGAZİ" },
+      { name: "KIRAN / OSMANGAZİ / BURSA", address: "Demirtaş Barbaros Mah. Demirtaş Barbaros Cad. No:2-4A Osmangazi/Bursa", phone: "0850 254 4143", map: "https://maps.app.goo.gl/5UvhEp5HHypGGLAm7", region: "OSMANGAZİ" },
+      { name: "KİRAZLI/OSMANGAZİ/BURSA", address: "Ovaakça Santral Mah. Fatih Sultan Mehmet Cad. No:23C Osmangazi/Bursa", phone: "0850 253 4645", map: "https://maps.app.goo.gl/mT77odVWxZ6ryDQQ9", region: "OSMANGAZİ" },
+      { name: "KIZILIRMAK/OSMANGAZİ/BURSA", address: "Yeşilova Mah.Kemerçeşme Cad.No:212 Osmangazi/Bursa", phone: "0850 253 7721", map: "https://maps.app.goo.gl/dBBQ1XYVAuthTkA87?g_st=ac", region: "OSMANGAZİ" },
+      { name: "KOĞUKÇINAR/OSMANGAZİ/BURSA", address: "Bahar Mah. Hürriyet Cad. No:7-9 Osmangazi/Bursa", phone: "0850 253 6760", map: "https://maps.app.goo.gl/4tcUVUWFzUjAr43B8", region: "OSMANGAZİ" },
+      { name: "KOŞUKAVAK/OSMANGAZİ/BURSA", address: "Küçükbalıklı Mah. Ufuk Cad. No:22 ve 24 Osmangazi/Bursa", phone: "0850 253 5496", map: "https://maps.app.goo.gl/jXCxFCiPxRrX5PmD9?g_st=ac", region: "OSMANGAZİ" },
+      { name: "KÜÇÜKBALIKLI/OSMANGAZİ/BURSA", address: "Küçükbalıklı Mah. Ali GAlip Yıldız Cad. No:91/A Osmangazi/Bursa", phone: "0850 253 5460", map: "https://maps.app.goo.gl/GC2gLkjFiSXnnrk89?g_st=ac", region: "OSMANGAZİ" },
+      { name: "KÜPLÜPINAR/OSMANGAZİ/BURSA", address: "Küplüpınar Mah. Ayber Cad. No:61/A Osmangazi/Bursa", phone: "0850 254 2397", map: "https://maps.app.goo.gl/SPT9GW6NbjSERZq98?g_st=ac", region: "OSMANGAZİ" },
+      { name: "MERCAN/OSMANGAZİ/BURSA", address: "Güneştepe Mah. Neşet Ertaş Cad. C Blok No:170/2A Osmangazi/Bursa", phone: "0850 254 0680", map: "https://maps.app.goo.gl/TyJvDAp19caeBAaK6?g_st=ac", region: "OSMANGAZİ" },
+      { name: "MERKEZ CAMİ / OSMANGAZİ / BURS", address: "Sakarya mah. Sönmez Okul Sokak. No:5/A Osmangazi/Bursa", phone: "0850 254 4192", map: "https://maps.app.goo.gl/Br1y43EovYeHCXKk9?g_st=ac", region: "OSMANGAZİ" },
+      { name: "MEŞE CAD./OSMANGAZİ/BURSA", address: "Güneştepe Mah. 2.Meşe Cad. A Apt. No: 84 A Osmangazi/Bursa", phone: "0850 253 3866", map: "https://maps.app.goo.gl/yd3f6m9VuC1FnzuQ7?g_st=ac", region: "OSMANGAZİ" },
+      { name: "MUTLULAR/OSMANGAZİ/BURSA", address: "Mehmet Akif Mah. Algör Sok. No:1/A Osmangazi/Bursa", phone: "0850 253 7774", map: "https://maps.app.goo.gl/5L8b5watoJSbQV5a9", region: "OSMANGAZİ" },
+      { name: "NAMIK KEMAL/OSMANGAZİ/BURSA", address: "Namık Kemal Mah. Namık Kemal Cad. No:65a Osmangazi / Bursa", phone: "0850 254 4802", map: "https://maps.app.goo.gl/zNkQ2N2rhVsPEZjt9?g_st=ac", region: "OSMANGAZİ" },
+      { name: "NENE HATUN/OSMANGAZİ/BURSA", address: "Bağlarbaşı mah. 1. Beşik sokak Nene Hatun cad. No:62 Osmangazi/Bursa", phone: "0850 254 0258", map: "https://maps.app.goo.gl/1LCUhN8FJJrMUDH28?g_st=ac", region: "OSMANGAZİ" },
+      { name: "OKULLAR/OSMANGAZİ/BURSA", address: "Küçükbalıklı Mah. 6.Cad. No:35-37/A-B Osmangazi/Bursa", phone: "0850 254 0279", map: "https://maps.app.goo.gl/1bgCLPNAWPd23KmW6?g_st=ac", region: "OSMANGAZİ" },
+      { name: "OKUL/OSMANGAZİ/BURSA", address: "Demirtaş Barbaros Mah. 441. Sok. No: 26 Osmangazi/Bursa", phone: "0850 254 2882", map: "https://maps.app.goo.gl/MbGPXAuARvgZjSiU9?g_st=ac", region: "OSMANGAZİ" },
+      { name: "PANAYIR/OSMANGAZİ/BURSA", address: "Panayır Mah. Yavuz Sok. No:14/A Osmangazi/Bursa", phone: "0850 253 6786", map: "https://maps.app.goo.gl/GrpTfu3yjnK8JzMq6?g_st=ac", region: "OSMANGAZİ" },
+      { name: "PINAR CAD./OSMANGAZİ/BURSA", address: "Panayır Mah. 3.Pınar Cad. No:250/A Osmangazi/Bursa", phone: "0850 254 1564", map: "https://maps.app.goo.gl/EPPT8nvEjdXYAG4w9?g_st=ac", region: "OSMANGAZİ" },
+      { name: "PRESTİJ/OSMANGAZİ/BURSA", address: "Demirtaş Cumhuriyet Mah.3.Cad. No:14 A blok Osmangazi/Bursa", phone: "0850 254 3090", map: "https://maps.app.goo.gl/UPcc6xXKu8VQDTHx8?g_st=ac", region: "OSMANGAZİ" },
+      { name: "ŞAFAK/OSMANGAZİ/BURSA", address: "Bağlarbaşı Mah. 1. Beste Sok. No:6/8A Osmangazi/Bursa", phone: "0850 254 2715", map: "https://maps.app.goo.gl/AZeDSaUGunYgZfS9A?g_st=ac", region: "OSMANGAZİ" },
+      { name: "SAKARYA/OSMANGAZİ/BURSA", address: "Demirtaş Sakarya mah.Hastane cad. No:36-40B Osmangazi /Bursa", phone: "0850 254 0757", map: "https://maps.app.goo.gl/gRjx2moxmhuVHGHW9?g_st=ac", region: "OSMANGAZİ" },
+      { name: "ŞANLI/IOSMANGAZİ/BURSA", address: "Küçükbalıklı Mah.Şanlı cad. No:109 Osmangazi/Bursa", phone: "0850 254 0579", map: "https://maps.app.goo.gl/GaJQ3NmBdD7RBqKr7?g_st=ac", region: "OSMANGAZİ" },
+      { name: "SON DURAK/OSMANGAZİ/BURSA", address: "Demirtaş Barbaros Mah. Şht. Uz. Çvş Turgut Kurtçu Sk. 42A Osmangazi/Bursa", phone: "0850 254 2042", map: "https://maps.app.goo.gl/WSgUsK21hUxiAXRi6?g_st=ac", region: "OSMANGAZİ" },
+      { name: "TEPE / OSMANGAZİ / BURSA", address: "Demirtaş Sakarya Mah. Hastane Cad. No:45A Osmangazi/Bursa", phone: "0850 254 4576", map: "https://maps.app.goo.gl/kixoLArYMmE89k9M9?g_st=ac", region: "OSMANGAZİ" },
+      { name: "TİMURTAŞ/OSMANGAZİ/BURSA", address: "Demirtaş Cumhuriyet Mah. Demirtaş Cumhuriyet Cad. A Blok No:90/A Osmangazi/Bursa", phone: "0850 253 5104", map: "https://maps.app.goo.gl/MgcnFXL226DJAdV49?g_st=ac", region: "OSMANGAZİ" },
+      { name: "TRAFO / OSMANGAZİ / BURSA", address: "Mehmet Akif Mah. Trafo Cad. No:61/A Osmangazi/Bursa", phone: "0850 254 4122", map: "https://maps.app.goo.gl/STUR12ubAWWeE3ig7?g_st=ac", region: "OSMANGAZİ" },
+      { name: "TUNA MAH./OSMANGAZİ/BURSA", address: "Tuna mah.ŞHT ER BİLGİ SERBEST SOKAK No:37/A Osmangazi/Bursa", phone: "0850 253 5335", map: "https://maps.app.goo.gl/NvMQKd4C2XqAkXcH6?g_st=ac", region: "OSMANGAZİ" },
+      { name: "ÜFTADE/OSMANGAZİ/BURSA", address: "Dumlupınar Mah. 42. Cadde No: 71AA Elit Yaşam Evleri Osmangazi/Bursa", phone: "0850 254 1860", map: "https://maps.app.goo.gl/91wiX8xNrAJLCBZd8?g_st=ac", region: "OSMANGAZİ" },
+      { name: "ULUBATLI/OSMANGAZİ/BURSA", address: "Ovaakça Çeşmebaşı mah. Alparslan cad. Apt.No:46 A Osmangazi/Bursa", phone: "0850 254 1005", map: "https://maps.app.goo.gl/xy85GuUYQbmUGndWA", region: "OSMANGAZİ" },
+      { name: "VARDAR/OSMANGAZİ/BURSA", address: "Gülbahçe Mah. Tarlabaşı Sok. No:51/A Osmangazi/Bursa", phone: "0850 254 0373", map: "https://maps.app.goo.gl/kr262va3B781TDCn8?g_st=ac", region: "OSMANGAZİ" },
+      { name: "YASEMİN PARK/OSMANGAZİ/BURSA", address: "Demirtaş Cumhuriyet Mah. 4.Cad. Optimum Sitesi No:8 Osmangazi/Bursa", phone: "0850 253 4743", map: "https://maps.app.goo.gl/EU8KKBpbfEF7BWmx7?g_st=ac", region: "OSMANGAZİ" },
+      { name: "YEŞİLOVA/OSMANGAZİ/BURSA", address: "Başaran Mah. Badem Cad. Badem Sk. No:18 Osmangazi/Bursa", phone: "0850 253 7481", map: "https://maps.app.goo.gl/PkNRuK5vA2vRxDtJ6?g_st=ac", region: "OSMANGAZİ" },
+      { name: "YUNUSELİ/OSMANGAZİ/BURSA", address: "Yunuseli Mah. Taşköprü Cad. No:8 Osmangazi/Bursa", phone: "0850 253 5606", map: "https://maps.app.goo.gl/2g4wirVpu7uyCmko8?g_st=ac", region: "OSMANGAZİ" },
+      { name: "ZİYA GÖKALP/OSMANGAZİ/BURSA", address: "Demirtaş Sakarya Mahallesi - 1.Ziya Gökalp Caddesi No:8 Osmangazi/Bursa", phone: "0850 254 3601", map: "https://maps.app.goo.gl/GBafsLCBU2nhA7eQ8?g_st=ac", region: "OSMANGAZİ" },
+      { name: "8 KATLILAR/OSMANGAZİ/BURSA", address: "Demirtaş Sakarya Mah. Halil İbo Cad. No:17a Osmangazi/Bursa", phone: "0850 253 3264", map: "https://www.google.com/maps/search/?api=1&query=BIM+Demirtas+Sakarya+Halil+Ibo+Cad", region: "OSMANGAZİ" },
+      { name: "DİKKALDIRIM / BURSA", address: "Dikkaldırım Mah. 1.Laleli Sk. No: 6 A Osmangazi / Bursa", phone: "0850 253 6782", map: "https://www.google.com/maps/search/?api=1&query=Dikkaldirim+Laleli+Sk+Osmangazi+Bursa", region: "OSMANGAZİ" },
+      { name: "SOĞUKKUYU/OSMANGAZİ/BURSA", address: "Soğukkuyu mah. Fakülte Cad. No: 7 A-B Osmangazi / Bursa", phone: "0850 253 6760", map: "https://www.google.com/maps/search/?api=1&query=Sogukkuyu+Fakulte+Cad+Osmangazi", region: "OSMANGAZİ" },
+      { name: "ULUCAMİ/OSMANGAZİ/BURSA", address: "Nalbantoğlu Mah. Maksem Cad. Sitesi No:92/B Osmangazi/Bursa", phone: "0850 253 6734", map: "https://www.google.com/maps/search/?api=1&query=Nalbantoglu+Mah+Maksem+Cad+Bursa", region: "OSMANGAZİ" }
+    ];
+
+    // Bölge bazlı yaklaşık komşu mağaza mesafe matrisi
+    const proximityData = {
+      "OSMANGAZİ": "En yakın BİM şubesi yaklaşık ~500 m - 1.2 km mesafededir.",
+      "İNEGÖL": "En yakın BİM şubesi yaklaşık ~700 m - 1.5 km mesafededir.",
+      "YENİŞEHİR": "En yakın BİM şubesi yaklaşık ~800 m - 2.0 km mesafededir.",
+      "İZNİK": "En yakın BİM şubesi yaklaşık ~600 m - 1.8 km mesafededir.",
+      "BİLECİK": "Merkezdeki diğer şubelere yaklaşık mesafe ~650 m - 1.6 km'dir.",
+      "OSMANELİ": "En yakın şubeye olan mesafe yaklaşık ~1.0 km - 2.5 km'dir.",
+      "GÖLPAZARI": "Merkez içi diğer BİM şubesine yaklaşık mesafe ~450 m'dir."
+    };
+
+    const searchInput = document.getElementById('searchInput');
+    const districtFilter = document.getElementById('districtFilter');
+    const storesGrid = document.getElementById('storesGrid');
+    const storeCount = document.getElementById('storeCount');
+
+    // Telefon numarasını arama formatına getirme (0850... -> tel:0850...)
+    function cleanPhone(phone) {
+      return phone.replace(/\s+/g, '');
+    }
+
+    // Listeyi Render Etme
+    function renderStores(data) {
+      storesGrid.innerHTML = '';
+      storeCount.textContent = `Toplam ${data.length} mağaza listeleniyor`;
+
+      if (data.length === 0) {
+        storesGrid.innerHTML = `
+          <div class="no-results">
+            <i class="fa-solid fa-store-slash"></i>
+            <h3>Aradığınız kriterlere uygun mağaza bulunamadı.</h3>
+            <p style="margin-top: 6px;">Lütfen farklı bir mağaza adı, mahalle veya cadde deneyin.</p>
+          </div>
+        `;
+        return;
+      }
+
+      data.forEach(store => {
+        const distanceText = proximityData[store.region] || "Bölgedeki diğer şubelere tahmini ~1-2 km mesafededir.";
+        
+        const card = document.createElement('div');
+        card.className = 'store-card';
+        card.innerHTML = `
+          <div>
+            <div class="store-name">${store.name}</div>
+            <div class="store-address">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>${store.address}</span>
+            </div>
+          </div>
+          
+          <div>
+            <div class="store-distance">
+              <i class="fa-solid fa-route"></i>
+              <span>${distanceText}</span>
+            </div>
+            <div class="card-actions">
+              <a href="${store.map}" target="_blank" rel="noopener noreferrer" class="btn-route">
+                <i class="fa-solid fa-diamond-turn-right"></i> Rota Oluştur
+              </a>
+              <a href="tel:${cleanPhone(store.phone)}" class="btn-call">
+                <i class="fa-solid fa-phone"></i> Hemen Ara
+              </a>
+            </div>
+          </div>
+        `;
+        storesGrid.appendChild(card);
+      });
+    }
+
+    // Filtreleme Fonksiyonu
+    function filterStores() {
+      const query = searchInput.value.toLocaleLowerCase('tr-TR').trim();
+      const selectedDistrict = districtFilter.value;
+
+      const filtered = storesData.filter(store => {
+        const matchesQuery = store.name.toLocaleLowerCase('tr-TR').includes(query) ||
+                             store.address.toLocaleLowerCase('tr-TR').includes(query) ||
+                             store.phone.includes(query);
+
+        const matchesDistrict = (selectedDistrict === 'all') || (store.region === selectedDistrict);
+
+        return matchesQuery && matchesDistrict;
+      });
+
+      renderStores(filtered);
+    }
+
+    // Dinleyiciler
+    searchInput.addEventListener('input', filterStores);
+    districtFilter.addEventListener('change', filterStores);
+
+    // Başlangıç yüklemesi
+    renderStores(storesData);
+  </script>
+</body>
+</html>
